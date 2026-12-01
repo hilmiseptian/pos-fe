@@ -1,13 +1,26 @@
-# React + Vite
+# POS Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend POS berbasis React dan Vite. Aplikasi berkomunikasi dengan POS API melalui `VITE_API_PATH`; frontend tidak mengakses database secara langsung.
 
-Currently, two official plugins are available:
+## Dokumentasi
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- [Panduan dokumentasi dan arsitektur](docs/README.md)
+- [Feature registry](docs/FEATURE-REGISTRY.md)
+- [Changelog](docs/CHANGELOG.md)
+- [Kontrak API yang dipakai frontend](docs/api/README.md)
+- [Batas dan kepemilikan database](docs/database/README.md)
+- [Dokumentasi fitur](docs/feature-registry/README.md)
+- [Format changelog](docs/changelog/README.md)
+- [PRD](docs/prd/README.md)
 
-## Expanding the ESLint configuration
+## Mulai lokal
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# ggs-fe
+1. Siapkan `.env` lokal dengan `VITE_API_PATH` yang menunjuk ke POS API.
+2. Pasang dependensi dari `package-lock.json` menggunakan `npm ci`.
+3. Jalankan `npm run dev`.
+
+Pemeriksaan yang tersedia di `package.json`: `npm run lint` dan `npm run build`. Tidak ada skrip test yang didefinisikan saat dokumentasi ini dibuat.
+
+## Catatan struktur
+
+`index.html` memuat `src/app/main.jsx`, yang merender aplikasi pada `src/app/App.jsx`. Direktori `app/` berisi scaffold React Router lain yang tidak menjadi entry point pada konfigurasi HTML saat ini. Dockerfile menjalankan `npm run start`, sedangkan skrip `start` belum didefinisikan di `package.json`; penggunaan Docker perlu ditinjau sebelum dijadikan cara menjalankan yang didukung.
