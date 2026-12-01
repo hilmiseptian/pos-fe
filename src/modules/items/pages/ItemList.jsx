@@ -53,7 +53,7 @@ export default function ItemList() {
                 <th>Categories</th>
                 <th>HPP</th>
                 <th>Selling Price</th>
-                <th>Stock</th>
+                <th>Branch Stock</th>
                 <th>Min Stock</th>
                 <th>Unit</th>
                 <th>Status</th>
@@ -72,7 +72,7 @@ export default function ItemList() {
                       <td>{itm.category.name || '-'}</td>
                       <td>${parseFloat(itm.cost_price).toLocaleString()}</td>
                       <td>${parseFloat(itm.selling_price).toLocaleString()}</td>
-                      <td>{itm.stock || '-'}</td>
+                      <td>{itm.stock ?? 0}</td>
                       <td>{itm.min_stock || '-'}</td>
                       <td>{itm.unit || '-'}</td>
                       <td>

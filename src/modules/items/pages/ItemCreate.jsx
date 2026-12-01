@@ -20,7 +20,6 @@ export default function ItemCreate() {
     category_id: '',
     selling_price: '',
     cost_price: '',
-    stock: 0,
     unit: 'pcs',
     is_active: true,
   });
@@ -38,7 +37,6 @@ export default function ItemCreate() {
         category_id: Number(form.category_id),
         selling_price: Number(form.selling_price),
         cost_price: Number(form.cost_price),
-        stock: Number(form.stock),
       },
       {
         onSuccess: async () => {
@@ -139,32 +137,19 @@ export default function ItemCreate() {
           </div>
         </div>
 
-        {/* Stock + Unit */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label className="label">Stock</label>
-            <input
-              type="number"
-              className="input input-bordered w-full"
-              min="0"
-              value={form.stock}
-              onChange={(e) => set('stock', e.target.value)}
-              required
-            />
-          </div>
-          <div>
-            <label className="label">Unit</label>
-            <select
-              className="select select-bordered w-full"
-              value={form.unit}
-              onChange={(e) => set('unit', e.target.value)}>
-              {UNITS.map((u) => (
-                <option key={u} value={u}>
-                  {u}
-                </option>
-              ))}
-            </select>
-          </div>
+        {/* Unit */}
+        <div>
+          <label className="label">Unit</label>
+          <select
+            className="select select-bordered w-full"
+            value={form.unit}
+            onChange={(e) => set('unit', e.target.value)}>
+            {UNITS.map((u) => (
+              <option key={u} value={u}>
+                {u}
+              </option>
+            ))}
+          </select>
         </div>
 
         {/* Status */}

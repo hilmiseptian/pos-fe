@@ -21,7 +21,6 @@ export default function ItemEdit() {
     sku: '',
     selling_price: '',
     cost_price: '',
-    stock: '',
     unit: '',
     is_active: true,
   });
@@ -34,7 +33,6 @@ export default function ItemEdit() {
       sku: item.sku || '',
       selling_price: item.selling_price || '',
       cost_price: item.cost_price || '',
-      stock: item.stock || '',
       unit: item.unit || '',
       is_active: item.is_active ?? true,
     });
@@ -76,7 +74,7 @@ export default function ItemEdit() {
         <select
           name="category_id"
           className="select select-bordered w-full"
-          value={item.category_id}
+          value={form.category_id}
           onChange={(e) => set('category_id', e.target.value)}
           required>
           <option value="">Select Category</option>
@@ -92,7 +90,7 @@ export default function ItemEdit() {
           type="text"
           name="name"
           className="input input-bordered w-full"
-          value={item.name}
+          value={form.name}
           onChange={(e) => set('name', e.target.value)}
         />
 
@@ -101,7 +99,7 @@ export default function ItemEdit() {
           type="text"
           name="sku"
           className="input input-bordered w-full"
-          value={item.sku}
+          value={form.sku}
           onChange={(e) => set('sku', e.target.value)}
         />
 
@@ -111,10 +109,8 @@ export default function ItemEdit() {
           decimalSeparator=","
           allowNegative={false}
           className="input input-bordered w-full"
-          value={item.selling_price}
-          onValueChange={(values) =>
-            setForm((prev) => ({ ...prev, selling_price: values.value }))
-          }
+          value={form.selling_price}
+          onValueChange={(values) => set('selling_price', values.value)}
         />
 
         <label className="label">Cost Price</label>
@@ -123,19 +119,8 @@ export default function ItemEdit() {
           decimalSeparator=","
           allowNegative={false}
           className="input input-bordered w-full"
-          value={item.cost_price}
-          onValueChange={(values) =>
-            setForm((prev) => ({ ...prev, cost_price: values.value }))
-          }
-        />
-
-        <label className="label">Stock</label>
-        <input
-          type="number"
-          name="stock"
-          className="input input-bordered w-full"
-          value={item.stock}
-          onChange={(e) => set('category_id', e.target.value)}
+          value={form.cost_price}
+          onValueChange={(values) => set('cost_price', values.value)}
         />
 
         <label className="label">Unit</label>
@@ -143,8 +128,8 @@ export default function ItemEdit() {
           type="text"
           name="unit"
           className="input input-bordered w-full"
-          value={item.unit}
-          onChange={(e) => set('category_id', e.target.value)}
+          value={form.unit}
+          onChange={(e) => set('unit', e.target.value)}
         />
 
         <label className="label cursor-pointer gap-2">
@@ -153,10 +138,14 @@ export default function ItemEdit() {
             type="checkbox"
             name="is_active"
             className="toggle toggle-primary"
-            checked={item.is_active}
-            onChange={(e) => set('category_id', e.target.value)}
+            checked={form.is_active}
+            onChange={(e) => set('is_active', e.target.checked)}
           />
         </label>
+
+        <p className="text-sm opacity-70">
+          Branch stock is read-only here and changes through inventory transactions.
+        </p>
 
         <div className="flex justify-end gap-2 mt-6">
           <Link to="/items" className="btn btn-outline">

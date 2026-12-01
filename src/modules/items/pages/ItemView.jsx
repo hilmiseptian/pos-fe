@@ -43,7 +43,7 @@ export default function ItemView() {
           {Number(item.cost_price).toLocaleString()}
         </p>
         <p>
-          <strong>Stock:</strong> {item.stock}
+          <strong>Branch Stock:</strong> {item.stock}
         </p>
         <p>
           <strong>Unit:</strong> {item.unit}
