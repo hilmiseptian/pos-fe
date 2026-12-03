@@ -3,9 +3,7 @@ import { useAuth } from '@/modules/auth/context';
 import {
   Building,
   Calculator,
-  Store,
   StretchHorizontal,
-  TableProperties,
   Users,
   ShieldCheck,
   UserCircle,
@@ -57,27 +55,6 @@ export default function BaseLayout() {
       icon: <StretchHorizontal size={16} />,
       permission: 'items.view',
       guideId: 'nav-items',
-    },
-    {
-      to: '/categories',
-      label: 'Categories',
-      icon: <TableProperties size={16} />,
-      permission: 'categories.view',
-      guideId: 'nav-categories',
-    },
-    {
-      to: '/sub-categories',
-      label: 'Sub Categories',
-      icon: <TableProperties size={16} />,
-      permission: 'subcategories.view',
-      guideId: 'nav-subcategories',
-    },
-    {
-      to: '/branches',
-      label: 'Branches',
-      icon: <Store size={16} />,
-      permission: 'branches.view',
-      guideId: 'nav-branches',
     },
     {
       to: '/companies',

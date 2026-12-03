@@ -42,30 +42,6 @@ export const GUIDE_STEPS = [
     },
   },
   {
-    id: 'nav-categories',
-    popover: {
-      title: '🗂️ Kategori',
-      description:
-        'Menu Kategori digunakan untuk mengelompokkan produk agar lebih mudah dikelola.',
-    },
-  },
-  {
-    id: 'nav-subcategories',
-    popover: {
-      title: '📋 Sub Kategori',
-      description:
-        'Menu Sub Kategori digunakan untuk membuat pengelompokan produk yang lebih spesifik.',
-    },
-  },
-  {
-    id: 'nav-branches',
-    popover: {
-      title: '🏪 Cabang',
-      description:
-        'Menu Cabang digunakan untuk mengelola lokasi usaha atau toko yang terdaftar.',
-    },
-  },
-  {
     id: 'nav-companies',
     popover: {
       title: '🏢 Perusahaan',
@@ -87,6 +63,6 @@ export const GUIDE_FINAL_STEP = {
   popover: {
     title: '🎉 Siap Digunakan!',
     description:
-      'Pengenalan aplikasi selesai. Mulailah dengan menambahkan kategori dan produk, kemudian buka menu POS untuk memulai transaksi pertama Anda.',
+      'Pengenalan aplikasi selesai. Tinjau produk yang tersedia, lalu buka menu POS untuk memulai transaksi pertama Anda.',
   },
 };

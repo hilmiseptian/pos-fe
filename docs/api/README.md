@@ -16,12 +16,12 @@ Dokumen ini merangkum pemanggilan HTTP yang ditemukan di frontend. POS API tetap
 | Orders | `/orders`, `/orders/open`, `/orders/{id}`, `/orders/{id}/cancel`, `/orders/{id}/items`, `/orders/{id}/items/{detailId}`, `/orders/{id}/payment` |
 | Shifts | `/shifts/active`, `/shifts/today`, `/shifts/open`, `/shifts/{id}/close` |
 | Items | `/items`, `/items/all`, `/items/{id}` |
-| Branches | `/branches`, `/branches/{id}` |
+| Branches | `/branches` (read-only selector data) |
 | Reports | `/reports/sales-summary`, `/reports/sales-by-item`, `/reports/payment-breakdown`, `/reports/sales-by-branch` |
 | Dashboard | `/dashboard/summary` |
 | Companies dan users | Prefix `/companies` dan `/users` dengan operasi list/detail/create/update/delete |
 
-Modul lain seperti roles, categories, dan subcategories juga memiliki API client tersendiri di `src/modules/`. Tabel ini ringkasan, bukan OpenAPI spec lengkap.
+Roles and Categories have API clients under `src/modules/`. POS reads active categories through `/categories/all` for item and order views. Branch selectors read `/branches`; branch assignments for staff come from the authenticated user's `branches` field. POS frontend no longer calls category, subcategory, or branch mutation endpoints. The Subcategory read endpoints remain available in POS API but are not currently consumed by this frontend.
 
 ## Kontrak yang belum tersedia di frontend
 

@@ -1,8 +1,5 @@
 import { useState, useEffect } from 'react';
 import {
-  Tag,
-  Layers,
-  GitBranch,
   Package,
   ShieldCheck,
   Users,
@@ -12,48 +9,12 @@ import {
 import { useNavigate } from 'react-router-dom';
 
 const defaultStats = {
-  categories: 12,
-  subcategories: 34,
-  branches: 5,
   items: 128,
   roles: 6,
   users: 47,
 };
 
 const cards = [
-  {
-    key: 'categories',
-    title: 'Categories',
-    icon: Tag,
-    route: '/categories',
-    color: 'from-violet-500 to-purple-600',
-    bg: 'bg-violet-50',
-    text: 'text-violet-600',
-    border: 'border-violet-100',
-    ring: 'ring-violet-200',
-  },
-  {
-    key: 'subcategories',
-    title: 'Subcategories',
-    icon: Layers,
-    route: '/sub-categories',
-    color: 'from-blue-500 to-cyan-500',
-    bg: 'bg-blue-50',
-    text: 'text-blue-600',
-    border: 'border-blue-100',
-    ring: 'ring-blue-200',
-  },
-  {
-    key: 'branches',
-    title: 'Branches',
-    icon: GitBranch,
-    route: '/branches',
-    color: 'from-emerald-500 to-teal-500',
-    bg: 'bg-emerald-50',
-    text: 'text-emerald-600',
-    border: 'border-emerald-100',
-    ring: 'ring-emerald-200',
-  },
   {
     key: 'items',
     title: 'Items',
@@ -112,7 +73,7 @@ function AnimatedCount({ target, duration = 1200 }) {
 
 export default function Dashboard({ stats = defaultStats }) {
   const navigate = useNavigate();
-  const total = Object.values(stats).reduce((a, b) => a + b, 0);
+  const total = cards.reduce((sum, card) => sum + (stats[card.key] ?? 0), 0);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 p-6 lg:p-10 font-sans">
@@ -123,14 +84,14 @@ export default function Dashboard({ stats = defaultStats }) {
             <Activity size={18} className="text-white" />
           </div>
           <span className="text-xs font-semibold tracking-widest text-slate-400 uppercase">
-            Master Data Overview
+            POS Overview
           </span>
         </div>
         <h1 className="text-3xl lg:text-4xl font-extrabold text-slate-800 tracking-tight">
           Dashboard
         </h1>
         <p className="text-slate-400 mt-1 text-sm">
-          Summary of all master data entities in your company system.
+          Quick access to products, users, and roles used in POS operations.
         </p>
       </div>
 

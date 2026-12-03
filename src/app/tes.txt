@@ -8,24 +8,6 @@ mv src/views/items/ItemEdit.jsx   src/modules/items/pages/ItemEdit.jsx
 mv src/views/items/ItemView.jsx   src/modules/items/pages/ItemView.jsx
 
 # Move API file
-mv src/lib/api/CategoryApi.js src/modules/categories/api.js
-
-# Move pages
-mv src/views/categories/CategoryList.jsx   src/modules/categories/pages/CategoryList.jsx
-mv src/views/categories/CategoryCreate.jsx src/modules/categories/pages/CategoryCreate.jsx
-mv src/views/categories/CategoryEdit.jsx   src/modules/categories/pages/CategoryEdit.jsx
-mv src/views/categories/CategoryView.jsx   src/modules/categories/pages/CategoryView.jsx
-
-# Move API file
-mv src/lib/api/SubCategoryApi.js src/modules/subcategories/api.js
-
-# Move pages
-mv src/views/subcategories/SubCategoryList.jsx   src/modules/subcategories/pages/SubCategoryList.jsx
-mv src/views/subcategories/SubCategoryCreate.jsx src/modules/subcategories/pages/SubCategoryCreate.jsx
-mv src/views/subcategories/SubCategoryEdit.jsx   src/modules/subcategories/pages/SubCategoryEdit.jsx
-mv src/views/subcategories/SubCategoryView.jsx   src/modules/subcategories/pages/SubCategoryView.jsx
-
-# Move API file
 mv src/lib/api/CompanyApi.js src/modules/companies/api.js
 
 # Move pages

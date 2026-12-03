@@ -15,3 +15,8 @@ Dokumen ini dimulai sebagai baseline dokumentasi repo. Daftar fitur di bawah buk
 - Mencatat bahwa pemetaan pemilik master, kontrak konsumsi POS, izin, dan perubahan lintas repo perlu diselaraskan sebelum implementasi terkait.
 
 Untuk perubahan produk berikutnya, catat perubahan perilaku yang terlihat oleh pengguna, dampak pada API/schema, serta batasan atau dependency yang relevan. Jangan catat pekerjaan sebagai selesai hanya karena UI telah dibuat.
+
+## Sinkronisasi frontend dengan API master POS (2026-12-02)
+
+- Menghapus halaman dan route pengelolaan Branch, Category, dan Subcategory serta request mutasinya; frontend hanya membaca Branch untuk selector dan Category untuk item/order.
+- Menahan Company management dan onboarding POS selama master Company ERP belum tersedia.

@@ -6,8 +6,9 @@ Status di bawah menunjukkan keberadaan UI dan pemanggilan API pada kode frontend
 |---|---|---|
 | Authentication | Ada di frontend | Login, register, logout, verifikasi email; menggunakan POS API. |
 | Users dan roles | Ada di frontend | List, detail, create, edit, permission/role management. |
-| Companies dan branches | Ada di frontend | Manajemen company/branch dan pemilihan branch. |
-| Catalog | Ada di frontend | Items, categories, subcategories. Perubahan stok tidak dilakukan melalui form master item pada perubahan lokal yang terlihat. |
+| Company | Ada di frontend selama transisi | Company management dan onboarding tetap di POS sampai master Company tersedia di ERP. |
+| Branch | Consumer baca saja | POS membaca branch untuk assignment user dan transaksi; pengelolaan branch dilakukan di ERP. |
+| Catalog | Sebagian consumer baca | Item management tetap di frontend; kategori dibaca untuk item/order. Pengelolaan Category/Subcategory dilakukan di ERP dan halaman master tidak tersedia di POS. |
 | Orders / POS | Ada di frontend | Order draft, manipulasi item, pembayaran, detail order. Kontrak API ada di `src/modules/orders/api.js`. |
 | Shifts | Ada di frontend | Baca shift aktif/harian, buka dan tutup shift. Kode frontend tidak membuktikan keterikatan order/payment ke shift. |
 | Reports | Ada di frontend | Sales summary dan laporan berdasarkan item, pembayaran, serta branch. |

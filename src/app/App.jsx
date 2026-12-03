@@ -31,35 +31,16 @@ import ItemCreate from '@/modules/items/pages/ItemCreate';
 import ItemEdit from '@/modules/items/pages/ItemEdit';
 import ItemView from '@/modules/items/pages/ItemView';
 
-// ── Categories ─────────────────────────────────────────────────────────────────
-import CategoryList from '@/modules/categories/pages/CategoryList';
-import CategoryCreate from '@/modules/categories/pages/CategoryCreate';
-import CategoryEdit from '@/modules/categories/pages/CategoryEdit';
-import CategoryView from '@/modules/categories/pages/CategoryView';
-
-// ── Sub Categories ─────────────────────────────────────────────────────────────
-import SubCategoryList from '@/modules/subcategories/pages/SubCategoryList';
-import SubCategoryCreate from '@/modules/subcategories/pages/SubCategoryCreate';
-import SubCategoryEdit from '@/modules/subcategories/pages/SubCategoryEdit';
-import SubCategoryView from '@/modules/subcategories/pages/SubCategoryView';
-
 // ── Companies ──────────────────────────────────────────────────────────────────
 import CompanyList from '@/modules/companies/pages/CompanyList';
 import CompanyCreate from '@/modules/companies/pages/CompanyCreate';
 import CompanyEdit from '@/modules/companies/pages/CompanyEdit';
 import CompanyView from '@/modules/companies/pages/CompanyView';
 
-// ── Branches ───────────────────────────────────────────────────────────────────
-import BranchList from '@/modules/branches/pages/BranchList';
-import BranchCreate from '@/modules/branches/pages/BranchCreate';
-import BranchEdit from '@/modules/branches/pages/BranchEdit';
-import BranchView from '@/modules/branches/pages/BranchView';
-
 // ── Orders / POS ───────────────────────────────────────────────────────────────
 import OrderList from '@/modules/orders/pages/OrderList';
 import OrderCreate from '@/modules/orders/pages/OrderCreate';
 import OrderView from '@/modules/orders/pages/OrderView';
-import Dashboard from '@/modules/dashboard/Dashboard';
 
 // ── Settings ───────────────────────────────────────────────────────────────────
 import Settings from '@/modules/settings/pages/Settings';
@@ -88,7 +69,6 @@ function App() {
 
             {/* ── App (with BaseLayout) ────────────────────────────────────── */}
             <Route path="/" element={<BaseLayout />}>
-              {/* <Route path="dashboard" element={<Dashboard />} /> */}
               <Route path="dashboard" element={<DashboardPage />} />
               <Route path="roles">
                 <Route index element={<RoleList />} />
@@ -111,32 +91,11 @@ function App() {
                 <Route path=":id" element={<ItemView />} />
               </Route>
 
-              <Route path="categories">
-                <Route index element={<CategoryList />} />
-                <Route path="create" element={<CategoryCreate />} />
-                <Route path=":id/edit" element={<CategoryEdit />} />
-                <Route path=":id" element={<CategoryView />} />
-              </Route>
-
-              <Route path="sub-categories">
-                <Route index element={<SubCategoryList />} />
-                <Route path="create" element={<SubCategoryCreate />} />
-                <Route path=":id/edit" element={<SubCategoryEdit />} />
-                <Route path=":id" element={<SubCategoryView />} />
-              </Route>
-
               <Route path="companies">
                 <Route index element={<CompanyList />} />
                 <Route path="create" element={<CompanyCreate />} />
                 <Route path=":id/edit" element={<CompanyEdit />} />
                 <Route path=":id" element={<CompanyView />} />
-              </Route>
-
-              <Route path="branches">
-                <Route index element={<BranchList />} />
-                <Route path="create" element={<BranchCreate />} />
-                <Route path=":id/edit" element={<BranchEdit />} />
-                <Route path=":id" element={<BranchView />} />
               </Route>
 
               <Route path="reports">
