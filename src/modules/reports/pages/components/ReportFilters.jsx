@@ -1,5 +1,4 @@
 import { Search } from 'lucide-react';
-import { useBranchesForSelector } from '@/modules/branches/hooks';
 
 const STATUS_OPTIONS = [
   { value: '', label: 'All Status' },
@@ -12,7 +11,6 @@ export default function ReportFilters({
   filters,
   onChange,
   onApply,
-  showBranch = false,
   showStatus = false,
   isLoading = false,
 }) {
@@ -20,49 +18,62 @@ export default function ReportFilters({
     onChange({ ...filters, [field]: value });
   }
 
+  function handleSubmit(event) {
+    event.preventDefault();
+    onApply();
+  }
+
   return (
-    <div
+    <form
+      action="/reports"
+      method="get"
+      onSubmit={handleSubmit}
       className="bg-base-100 border border-base-300 rounded-2xl p-4 mb-6
             flex flex-wrap gap-3 items-end">
-      <div className="flex flex-col gap-1">
-        <label className="text-xs font-medium text-base-content/50">From</label>
+      <div className="form-control gap-1">
+        <label htmlFor="report-date-from" className="label py-0">
+          <span className="label-text text-xs font-medium">From</span>
+        </label>
         <input
+          id="report-date-from"
+          name="date_from"
           type="date"
           className="input input-sm input-bordered rounded-xl"
           value={filters.date_from}
-          onChange={(e) => set('date_from', e.target.value)}
+          onChange={(event) => set('date_from', event.target.value)}
+          required
         />
       </div>
 
-      <div className="flex flex-col gap-1">
-        <label className="text-xs font-medium text-base-content/50">To</label>
+      <div className="form-control gap-1">
+        <label htmlFor="report-date-to" className="label py-0">
+          <span className="label-text text-xs font-medium">To</span>
+        </label>
         <input
+          id="report-date-to"
+          name="date_to"
           type="date"
           className="input input-sm input-bordered rounded-xl"
           value={filters.date_to}
-          onChange={(e) => set('date_to', e.target.value)}
+          onChange={(event) => set('date_to', event.target.value)}
+          required
         />
       </div>
 
-      {showBranch && (
-        <BranchFilter
-          value={filters.branch_id}
-          onChange={(v) => set('branch_id', v)}
-        />
-      )}
-
       {showStatus && (
-        <div className="flex flex-col gap-1">
-          <label className="text-xs font-medium text-base-content/50">
-            Status
+        <div className="form-control gap-1">
+          <label htmlFor="report-status" className="label py-0">
+            <span className="label-text text-xs font-medium">Status</span>
           </label>
           <select
+            id="report-status"
+            name="status"
             className="select select-sm select-bordered rounded-xl w-36"
             value={filters.status}
-            onChange={(e) => set('status', e.target.value)}>
-            {STATUS_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
+            onChange={(event) => set('status', event.target.value)}>
+            {STATUS_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
               </option>
             ))}
           </select>
@@ -70,37 +81,16 @@ export default function ReportFilters({
       )}
 
       <button
-        onClick={onApply}
+        type="submit"
         disabled={isLoading}
         className="btn btn-sm btn-primary rounded-xl gap-2 ml-auto">
         {isLoading ? (
           <span className="loading loading-spinner loading-xs" />
         ) : (
-          <Search size={14} />
+          <Search size={14} aria-hidden="true" />
         )}
         Apply
       </button>
-    </div>
-  );
-}
-
-function BranchFilter({ value, onChange }) {
-  const { branches, isLoading } = useBranchesForSelector();
-  return (
-    <div className="flex flex-col gap-1">
-      <label className="text-xs font-medium text-base-content/50">Branch</label>
-      <select
-        className="select select-sm select-bordered rounded-xl w-40"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        disabled={isLoading}>
-        <option value="">All Branches</option>
-        {branches.map((b) => (
-          <option key={b.id} value={b.id}>
-            {b.name}
-          </option>
-        ))}
-      </select>
-    </div>
+    </form>
   );
 }

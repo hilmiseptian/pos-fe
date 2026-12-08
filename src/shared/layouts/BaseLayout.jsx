@@ -110,6 +110,12 @@ export default function BaseLayout() {
               {user?.company?.name ?? 'POS System'}
             </div>
 
+            {user?.active_branch?.name && (
+              <span className="badge badge-outline gap-2 ml-2">
+                Branch: {user.active_branch.name}
+              </span>
+            )}
+
             <div className="ml-auto flex items-center gap-3">
               <div className="flex items-center gap-2 text-sm">
                 <UserCircle size={18} />

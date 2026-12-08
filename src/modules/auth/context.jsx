@@ -20,6 +20,15 @@ export function AuthProvider({ children }) {
     }
   }, [userRaw]);
 
+  useEffect(() => {
+    if (!token) return;
+
+    if (!user?.active_branch_id) {
+      setToken('');
+      setUserRaw('');
+    }
+  }, [token, user, setToken, setUserRaw]);
+
   /**
    * Check if the current user has a permission slug.
    *  - ['*']             → superadmin/owner, always true

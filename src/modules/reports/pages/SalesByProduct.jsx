@@ -27,7 +27,6 @@ export default function SalesByProduct() {
         filters={filters}
         onChange={(f) => Object.entries(f).forEach(([k, v]) => set(k, v))}
         onApply={apply}
-        showBranch
         isLoading={isLoading}
       />
 

@@ -109,7 +109,6 @@ export default function SalesSummary() {
         filters={filters}
         onChange={(f) => Object.entries(f).forEach(([k, v]) => set(k, v))}
         onApply={apply}
-        showBranch
         showStatus
         isLoading={isLoading}
       />

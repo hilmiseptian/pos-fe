@@ -1,14 +1,13 @@
-import { useState } from "react";
+import { useState } from 'react';
 
 export function useReportFilters() {
-  const today = new Date().toISOString().split("T")[0];
+  const today = new Date().toISOString().split('T')[0];
 
   const initial = {
     date_from: today,
     date_to: today,
-    branch_id: "",
-    cashier_id: "",
-    status: "",
+    cashier_id: '',
+    status: '',
   };
 
   const [filters, setFilters] = useState(initial);
@@ -20,7 +19,7 @@ export function useReportFilters() {
 
   function apply() {
     const active = Object.fromEntries(
-      Object.entries(filters).filter(([, v]) => v !== "")
+      Object.entries(filters).filter(([, value]) => value !== ''),
     );
     setCommitted(active);
   }

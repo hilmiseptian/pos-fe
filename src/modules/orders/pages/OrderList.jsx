@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Plus } from 'lucide-react';
+import { Building2, Plus } from 'lucide-react';
 import { useAuth } from '@/modules/auth/context';
 import { useOrdersPaginated, useCreateOrder, useCancelOrder } from '../hooks';
 import { useSettings, POS_MODES } from '@/modules/settings/context';
@@ -21,22 +21,9 @@ export default function OrderList() {
   const [page, setPage] = useState(1);
   const [activeTab, setActiveTab] = useState('open');
 
-  // The first branch id available from auth context (works for both owner & staff)
-  const primaryBranchId = user?.branches?.[0]?.id ?? null;
+  const activeBranchId = Number(user?.active_branch_id) || null;
 
-  // selectedBranchId is initialized from primaryBranchId so it's never empty on mount
-  const [selectedBranchId, setSelectedBranchId] = useState(
-    primaryBranchId ?? '',
-  );
-
-  // Sync when primaryBranchId resolves asynchronously (owner: after API query settles)
-  useEffect(() => {
-    if (!selectedBranchId && primaryBranchId) {
-      setSelectedBranchId(primaryBranchId);
-    }
-  }, [primaryBranchId]);
-
-  const { data, isLoading } = useOrdersPaginated(page);
+  const { data, isLoading } = useOrdersPaginated(page, activeBranchId);
   const createMutation = useCreateOrder();
   const cancelMutation = useCancelOrder();
   const isQuickService = posMode === POS_MODES.QUICK_SERVICE;
@@ -51,14 +38,18 @@ export default function OrderList() {
 
   // Quick Service: skip the list, immediately create an order and jump into it.
   useEffect(() => {
-    if (!isQuickService || createMutation.isPending || createMutation.isSuccess)
-      return;
+    if (
+      !isQuickService ||
+      !activeBranchId ||
+      createMutation.isPending ||
+      createMutation.isSuccess
+    ) return;
     createMutation.mutate(
       {},
       { onSuccess: (order) => navigate(`/pos/${order.id}`, { replace: true }) },
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isQuickService]);
+  }, [isQuickService, activeBranchId]);
   if (isQuickService) {
     return (
       <div className="min-h-screen bg-base-200 flex items-center justify-center">
@@ -75,28 +66,14 @@ export default function OrderList() {
 
   /** Called by ShiftGate after shift is confirmed open */
   function handleCreateOrder() {
-    const resolvedId = Number(selectedBranchId) || null;
-
-    if (!resolvedId) {
-      // Guard: branch must be selected before creating an order
-      console.warn('No branch selected');
-      return;
-    }
-
-    createMutation.mutate(
-      { branch_id: resolvedId },
-      {
-        onSuccess: (order) => navigate(`/pos/${order.id}`),
-      },
-    );
+    createMutation.mutate({}, {
+      onSuccess: (order) => navigate('/pos/' + order.id),
+    });
   }
 
   function handleCancel(id) {
     cancelMutation.mutate(id);
   }
-
-  // Use selectedBranchId (coerced to number) for ShiftGate/ShiftStatusBar
-  const activeBranchId = Number(selectedBranchId) || primaryBranchId;
 
   return (
     <div className="min-h-screen bg-base-200">
@@ -121,20 +98,26 @@ export default function OrderList() {
             )}
 
             <div className="flex items-center justify-between mb-4 gap-4 flex-wrap">
-              <OrderTabs
-                active={activeTab}
-                counts={counts}
-                onChange={setActiveTab}
-                selectedBranchId={selectedBranchId}
-                setSelectedBranchId={setSelectedBranchId}
-              />
+              <div className="flex items-center gap-3 flex-wrap">
+                {user?.active_branch?.name && (
+                  <span className="badge badge-outline gap-2 py-3">
+                    <Building2 size={14} aria-hidden="true" />
+                    {user.active_branch.name}
+                  </span>
+                )}
+                <OrderTabs
+                  active={activeTab}
+                  counts={counts}
+                  onChange={setActiveTab}
+                />
+              </div>
 
               {activeTab === 'open' && activeBranchId && (
                 <ShiftGate
                   branchId={activeBranchId}
                   onReady={handleCreateOrder}>
                   <button
-                    disabled={createMutation.isPending || !selectedBranchId}
+                    disabled={createMutation.isPending}
                     className="btn btn-primary btn-sm gap-2 rounded-xl">
                     {createMutation.isPending ? (
                       <span className="loading loading-spinner loading-xs" />
