@@ -8,15 +8,6 @@ mv src/views/items/ItemEdit.jsx   src/modules/items/pages/ItemEdit.jsx
 mv src/views/items/ItemView.jsx   src/modules/items/pages/ItemView.jsx
 
 # Move API file
-mv src/lib/api/CompanyApi.js src/modules/companies/api.js
-
-# Move pages
-mv src/views/companies/CompanyList.jsx   src/modules/companies/pages/CompanyList.jsx
-mv src/views/companies/CompanyCreate.jsx src/modules/companies/pages/CompanyCreate.jsx
-mv src/views/companies/CompanyEdit.jsx   src/modules/companies/pages/CompanyEdit.jsx
-mv src/views/companies/CompanyView.jsx   src/modules/companies/pages/CompanyView.jsx
-
-# Move API file
 mv src/lib/api/RoleApi.js src/modules/roles/api.js
 
 # Move pages

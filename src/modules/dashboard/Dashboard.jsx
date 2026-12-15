@@ -1,8 +1,6 @@
 import { useState, useEffect } from 'react';
 import {
   Package,
-  ShieldCheck,
-  Users,
   TrendingUp,
   Activity,
 } from 'lucide-react';
@@ -10,8 +8,6 @@ import { useNavigate } from 'react-router-dom';
 
 const defaultStats = {
   items: 128,
-  roles: 6,
-  users: 47,
 };
 
 const cards = [
@@ -25,28 +21,6 @@ const cards = [
     text: 'text-orange-600',
     border: 'border-orange-100',
     ring: 'ring-orange-200',
-  },
-  {
-    key: 'roles',
-    title: 'Roles',
-    icon: ShieldCheck,
-    route: '/roles',
-    color: 'from-rose-500 to-pink-500',
-    bg: 'bg-rose-50',
-    text: 'text-rose-600',
-    border: 'border-rose-100',
-    ring: 'ring-rose-200',
-  },
-  {
-    key: 'users',
-    title: 'Users',
-    icon: Users,
-    route: '/users',
-    color: 'from-indigo-500 to-blue-600',
-    bg: 'bg-indigo-50',
-    text: 'text-indigo-600',
-    border: 'border-indigo-100',
-    ring: 'ring-indigo-200',
   },
 ];
 
@@ -91,7 +65,7 @@ export default function Dashboard({ stats = defaultStats }) {
           Dashboard
         </h1>
         <p className="text-slate-400 mt-1 text-sm">
-          Quick access to products, users, and roles used in POS operations.
+          Quick access to product information used in POS operations.
         </p>
       </div>
 

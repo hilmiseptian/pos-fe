@@ -1,11 +1,8 @@
 import { Link, Outlet } from 'react-router-dom';
 import { useAuth } from '@/modules/auth/context';
 import {
-  Building,
   Calculator,
   StretchHorizontal,
-  Users,
-  ShieldCheck,
   UserCircle,
   Gauge,
   Settings as SettingsIcon,
@@ -36,32 +33,11 @@ export default function BaseLayout() {
       guideId: 'nav-pos',
     },
     {
-      to: '/users',
-      label: 'Users',
-      icon: <Users size={16} />,
-      permission: 'users.view',
-      guideId: 'nav-users',
-    },
-    {
-      to: '/roles',
-      label: 'Roles',
-      icon: <ShieldCheck size={16} />,
-      permission: 'roles.view',
-      guideId: 'nav-roles',
-    },
-    {
       to: '/items',
       label: 'Items',
       icon: <StretchHorizontal size={16} />,
       permission: 'items.view',
       guideId: 'nav-items',
-    },
-    {
-      to: '/companies',
-      label: 'Company',
-      icon: <Building size={16} />,
-      permission: 'companies.view',
-      guideId: 'nav-companies',
     },
     {
       to: '/settings',

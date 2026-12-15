@@ -28,6 +28,8 @@ Perintah yang terdaftar di `package.json` adalah `npm run dev`, `npm run lint`, 
 
 ERP dan POS adalah satu sistem terpadu yang tidak memiliki mode POS-only. ERP menjadi pusat pengelolaan master bisnis; POS berfokus pada transaksi dan memakai master yang disediakan sistem ERP/POS. Frontend ini mengonsumsi POS API dan tidak mengelola koneksi database. ERP dan POS menggunakan database bersama menurut konteks proyek serta dokumentasi ERP. Perubahan kontrak maupun skema harus dikoordinasikan lintas repo; frontend tidak menjadi pemilik migration. Cocokkan kontrak API dan schema aktual sebelum mengandalkan nama kolom, tipe, relasi, atau lifecycle tertentu.
 
+BSP menjadi pusat administrasi identity dan RBAC lintas aplikasi. POS tidak menampilkan modul pengelolaan Users/Roles; POS tetap mengonsumsi identitas serta policy yang dibutuhkan untuk sesi dan otorisasi transaksi. Penghapusan UI ini tidak menyatakan cutover backend atau migrasi data telah selesai.
+
 Rincian kepemilikan setiap master dan endpoint konsumsi POS perlu diselaraskan di Feature Registry serta dokumentasi API. Keputusan arsitektur ini mencatat arah sistem; rincian API, izin, dan urutan migrasi tetap perlu ditetapkan per master.
 
 ## Catatan yang belum dipastikan
@@ -35,3 +37,9 @@ Rincian kepemilikan setiap master dan endpoint konsumsi POS perlu diselaraskan d
 - `app/` berisi scaffold React Router, tetapi tidak dirujuk oleh entry point `index.html` saat ini.
 - Dockerfile memanggil `npm run start`, tetapi `package.json` belum menyediakan skrip tersebut.
 - README template sebelumnya digantikan oleh panduan singkat ini; konfigurasi build/Docker belum diuji.
+
+## BSP migration handoff
+
+BSP now has an initial portal, user administration, and role screens using `laract-api`. Its branchless administration APIs do not change branch-scoped POS operations. The POS working tree currently has uncommitted changes removing Users/Roles UI while retaining the API; this is not proof that migration or cutover verification is complete.
+
+See the [Masterplan](../../masterplan/README.md), [BSP implementation status](../../masterplan/portal/IMPLEMENTATION-STATUS.md), and [accepted BSP decision](../../masterplan/decisions/ADR-0002-bsp-public-onboarding-central-rbac.md).

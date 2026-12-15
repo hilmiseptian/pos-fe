@@ -24,3 +24,10 @@ Pemeriksaan yang tersedia di `package.json`: `npm run lint` dan `npm run build`.
 ## Catatan struktur
 
 `index.html` memuat `src/app/main.jsx`, yang merender aplikasi pada `src/app/App.jsx`. Direktori `app/` berisi scaffold React Router lain yang tidak menjadi entry point pada konfigurasi HTML saat ini. Dockerfile menjalankan `npm run start`, sedangkan skrip `start` belum didefinisikan di `package.json`; penggunaan Docker perlu ditinjau sebelum dijadikan cara menjalankan yang didukung.
+
+## Cross-system coordination
+
+- [Cross-system source of truth (Masterplan)](../masterplan/README.md)
+- [BSP implementation and migration status](../masterplan/portal/IMPLEMENTATION-STATUS.md)
+
+The current POS working tree has uncommitted changes removing Users/Roles navigation and routes while retaining the API. This is not proof of migration or cutover verification; see the Masterplan status before merging or publishing.

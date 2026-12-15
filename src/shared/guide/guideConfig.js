@@ -18,35 +18,11 @@ export const GUIDE_STEPS = [
     },
   },
   {
-    id: 'nav-users',
-    popover: {
-      title: '👤 Pengguna',
-      description:
-        'Menu Pengguna digunakan untuk mengelola akun karyawan yang dapat mengakses sistem.',
-    },
-  },
-  {
-    id: 'nav-roles',
-    popover: {
-      title: '🛡️ Peran',
-      description:
-        'Menu Peran digunakan untuk mengatur hak akses yang dimiliki setiap pengguna dalam sistem.',
-    },
-  },
-  {
     id: 'nav-items',
     popover: {
       title: '📦 Produk',
       description:
         'Menu Produk digunakan untuk menambah dan mengelola produk yang akan dijual.',
-    },
-  },
-  {
-    id: 'nav-companies',
-    popover: {
-      title: '🏢 Perusahaan',
-      description:
-        'Menu Perusahaan digunakan untuk mengelola informasi bisnis Anda dalam sistem.',
     },
   },
   {

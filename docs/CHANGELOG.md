@@ -20,3 +20,20 @@ Untuk perubahan produk berikutnya, catat perubahan perilaku yang terlihat oleh p
 
 - Menghapus halaman dan route pengelolaan Branch, Category, dan Subcategory serta request mutasinya; frontend hanya membaca Branch untuk selector dan Category untuk item/order.
 - Menahan Company management dan onboarding POS selama master Company ERP belum tersedia.
+
+## Pemindahan administrasi Users dan Roles ke BSP (2026-12-08)
+
+- Menghapus menu, route halaman, kartu dashboard, dan langkah panduan Users/Roles dari UI POS; URL lama diarahkan ke dashboard.
+- Mempertahankan API/backend dan permission checks POS selama migrasi identity/RBAC lintas aplikasi berlangsung.
+
+## BSP transition handoff (2026-12-08)
+
+- BSP has an initial Svelte/Vite portal, development onboarding, POS/ERP catalog, and user/role administration screens backed by Sanctum in `laract-api`.
+- User, role, permission, and branch-read routes are branch-independent for BSP; POS operational endpoints still require the POS branch session.
+- The local POS frontend working tree already removes the Users/Roles navigation and routes, while the API remains. This does not establish that migration parity or verification is complete. Per-application POS/ERP roles are an acknowledged API schema gap.
+- See the [Masterplan BSP implementation status](../../masterplan/portal/IMPLEMENTATION-STATUS.md).
+
+## Penghapusan Company CRUD POS (2026-12-08)
+
+- Menghapus menu, route UI, halaman, dan endpoint CRUD Company dari POS karena master Company dikelola ERP.
+- Mempertahankan Company model, relasi `company_id`, dan registrasi awal POS yang masih membuat Company/Branch; migrasinya menunggu kontrak provisioning ERP.

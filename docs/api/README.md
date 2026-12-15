@@ -19,9 +19,9 @@ Dokumen ini merangkum pemanggilan HTTP yang ditemukan di frontend. POS API tetap
 | Branches | `/branches` (read-only selector data) |
 | Reports | `/reports/sales-summary`, `/reports/sales-by-item`, `/reports/payment-breakdown`, `/reports/sales-by-branch` |
 | Dashboard | `/dashboard/summary` |
-| Companies dan users | Prefix `/companies` dan `/users` dengan operasi list/detail/create/update/delete |
+| Companies | Prefix `/companies` dengan operasi list/detail/create/update/delete |
 
-Roles and Categories have API clients under `src/modules/`. POS reads active categories through `/categories/all` for item and order views. Branch selectors read `/branches`; branch assignments for staff come from the authenticated user's `branches` field. POS frontend no longer calls category, subcategory, or branch mutation endpoints. The Subcategory read endpoints remain available in POS API but are not currently consumed by this frontend.
+Roles, users, and categories have API client definitions under `src/modules/`. User/role admin pages are no longer routed or rendered; their client code remains during the BSP cutover. POS still uses the authenticated identity and its permissions for the session and transaction authorization. POS reads active categories through `/categories/all` for item and order views. Branch selectors read `/branches`; branch assignments for staff come from the authenticated user's `branches` field. POS frontend no longer calls category, subcategory, or branch mutation endpoints. The Subcategory read endpoints remain available in POS API but are not currently consumed by this frontend.
 
 ## Kontrak yang belum tersedia di frontend
 
