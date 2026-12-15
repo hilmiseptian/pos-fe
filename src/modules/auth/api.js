@@ -1,11 +1,5 @@
 import { api, authHeaders } from "@/shared/lib/axios";
 
-export const userRegister = async (data) => {
-  return await api.post('/register', data, {
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-  });
-};
-
 export const userLogin = async ({ login, password }) => {
   return await api.post(
     '/login',

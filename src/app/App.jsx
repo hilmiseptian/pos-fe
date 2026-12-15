@@ -6,7 +6,6 @@ import '../index.css';
 import { AuthProvider } from '@/modules/auth/context';
 import { SettingsProvider } from '@/modules/settings/context';
 import Login from '@/modules/auth/pages/Login';
-import Register from '@/modules/auth/pages/Register';
 import Logout from '@/modules/auth/pages/Logout';
 import VerifyEmail from '@/modules/auth/pages/VerifyEmail';
 
@@ -42,7 +41,7 @@ function App() {
           <Routes>
             {/* ── Public ───────────────────────────────────────────────────── */}
             <Route index path="/" element={<Login />} />
-            <Route path="register" element={<Register />} />
+            <Route path="register" element={<Navigate to="/" replace />} />
             <Route path="verify-email" element={<VerifyEmail />} />
 
             {/* ── POS (no BaseLayout) ──────────────────────────────────────── */}

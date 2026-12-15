@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   AtSign,
@@ -169,12 +169,6 @@ export default function UserLogin() {
               {loading ? 'Signing in...' : 'Continue'}
             </button>
 
-            <p className="text-center text-sm opacity-60">
-              Don&apos;t have an account?{' '}
-              <Link to="/register" className="link link-primary">
-                Register
-              </Link>
-            </p>
           </form>
         ) : (
           <form

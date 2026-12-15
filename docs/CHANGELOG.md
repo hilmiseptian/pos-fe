@@ -37,3 +37,9 @@ Untuk perubahan produk berikutnya, catat perubahan perilaku yang terlihat oleh p
 
 - Menghapus menu, route UI, halaman, dan endpoint CRUD Company dari POS karena master Company dikelola ERP.
 - Mempertahankan Company model, relasi `company_id`, dan registrasi awal POS yang masih membuat Company/Branch; migrasinya menunggu kontrak provisioning ERP.
+
+## Penghapusan form registrasi POS (2026-12-15)
+
+- Menghapus form registrasi, tautan dari halaman login, dan API helper `/register` di frontend POS; URL `/register` diarahkan ke halaman login.
+- Mempertahankan endpoint API `/register` dan `/bsp/register`; `/register` membuat Company/owner/branch dan pemakai ERP-nya perlu dikonfirmasi.
+- Pendaftaran akun POS mengikuti alur ERP sesuai keputusan pemilik proyek; autentikasi/login POS tetap tersedia.

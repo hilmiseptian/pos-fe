@@ -4,9 +4,9 @@ Status di bawah menunjukkan keberadaan UI dan pemanggilan API pada kode frontend
 
 | Area | Status terlihat | Cakupan / catatan |
 |---|---|---|
-| Authentication | Ada di frontend | Login, register, logout, verifikasi email; menggunakan POS API. |
+| Authentication | Ada di frontend | Login, logout, dan verifikasi email. Form/route registrasi POS dihapus; registrasi akun dipindahkan ke ERP sesuai keputusan pemilik proyek. API `/register` pada laract-api tetap ada dan pemakainya perlu dipastikan. |
 | User dan RBAC | Dikelola BSP | Halaman administrasi Users/Roles tidak ditampilkan di POS; POS tetap memakai identity dan policy untuk autentikasi serta permission transaksi. |
-| Company | ERP mengelola master; POS CRUD dihapus | Menu, halaman, dan endpoint CRUD Company telah dihapus dari POS. Alur registrasi POS masih membuat Company dan Branch; pemindahan onboarding memerlukan kontrak provisioning ERP. |
+| Company | ERP mengelola master; POS CRUD dihapus | Menu, halaman, dan endpoint CRUD Company di POS dihapus. Endpoint `/register` API membuat Company/Branch dan `/bsp/register` digunakan BSP; jangan menonaktifkan sebelum kontrak ERP/BSP dipastikan. |
 | Branch | Consumer baca saja | POS membaca branch untuk assignment user dan transaksi; pengelolaan branch dilakukan di ERP. |
 | Catalog | Sebagian consumer baca | Item management tetap di frontend; kategori dibaca untuk item/order. Pengelolaan Category/Subcategory dilakukan di ERP dan halaman master tidak tersedia di POS. |
 | Orders / POS | Ada di frontend | Order draft, manipulasi item, pembayaran, detail order. Kontrak API ada di `src/modules/orders/api.js`. |
